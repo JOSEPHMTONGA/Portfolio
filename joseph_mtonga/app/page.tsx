@@ -327,7 +327,7 @@ export default function Portfolio() {
                 transition={{ duration: 0.6 }}
               >
                 <img
-                  src="/professional-headshot-portrait-joseph-mtonga.jpg"
+                  src="/professional-headshot-portrait-joseph-mtonga.jpg?v=2"
                   alt="Joseph Mtonga"
                   className="w-40 h-40 rounded-full mx-auto object-cover shadow-lg border-4 border-white"
                 />
