@@ -257,8 +257,8 @@ export default function Portfolio() {
           className={`fixed top-0 left-0 right-0 backdrop-blur-md z-50 border-b transition-colors ${isDark ? "bg-gray-800/80 border-gray-700" : "bg-white/80 border-gray-200"
             }`}
         >
-          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-8">
+          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center">
+            <div className="flex items-center gap-4">
               <button
                 onClick={() => setShowMobileMenu(!showMobileMenu)}
                 className={`md:hidden p-2 rounded-lg transition-colors ${isDark ? "text-white hover:bg-gray-700" : "text-gray-900 hover:bg-gray-100"
@@ -266,6 +266,8 @@ export default function Portfolio() {
               >
                 <Menu size={24} />
               </button>
+            </div>
+            <div className="ml-auto flex items-center gap-8">
               <div className="hidden md:flex items-center gap-8">
                 {["home", "skills", "experience", "projects", "contact"].map((section) => (
                   <button
@@ -284,14 +286,14 @@ export default function Portfolio() {
                   </button>
                 ))}
               </div>
+              <button
+                onClick={() => setIsDark(!isDark)}
+                className={`p-2 rounded-lg transition-colors ${isDark ? "bg-gray-700 text-yellow-400 hover:bg-gray-600" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                  }`}
+              >
+                {isDark ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
             </div>
-            <button
-              onClick={() => setIsDark(!isDark)}
-              className={`p-2 rounded-lg transition-colors ${isDark ? "bg-gray-700 text-yellow-400 hover:bg-gray-600" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                }`}
-            >
-              {isDark ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
           </div>
 
           {/* Mobile menu dropdown */}
