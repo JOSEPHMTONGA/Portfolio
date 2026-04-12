@@ -16,7 +16,6 @@ import {
   Sun,
   X,
   Github,
-  Menu,
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import AnimatedBackground from "@/components/animated-background"
@@ -25,7 +24,6 @@ export default function Portfolio() {
   const [activeSection, setActiveSection] = useState("home")
   const [isDark, setIsDark] = useState(false)
   const [showEmailDialog, setShowEmailDialog] = useState(false)
-  const [showMobileMenu, setShowMobileMenu] = useState(false) // Added state for mobile menu
   const [emailForm, setEmailForm] = useState({
     email: "",
     company: "",
@@ -257,76 +255,33 @@ export default function Portfolio() {
           className={`fixed top-0 left-0 right-0 backdrop-blur-md z-50 border-b transition-colors ${isDark ? "bg-gray-800/80 border-gray-700" : "bg-white/80 border-gray-200"
             }`}
         >
-          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center">
-            <div className="flex items-center gap-4">
-              <button
-                onClick={() => setShowMobileMenu(!showMobileMenu)}
-                className={`md:hidden p-2 rounded-lg transition-colors ${isDark ? "text-white hover:bg-gray-700" : "text-gray-900 hover:bg-gray-100"
-                  }`}
-              >
-                <Menu size={24} />
-              </button>
+          <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 md:gap-8 flex-wrap md:flex-nowrap">
+              {["home", "skills", "experience", "projects", "contact"].map((section) => (
+                <button
+                  key={section}
+                  onClick={() => scrollToSection(section)}
+                  className={`capitalize text-xs md:text-sm transition-colors whitespace-nowrap ${activeSection === section
+                      ? isDark
+                        ? "text-white font-semibold"
+                        : "text-gray-900 font-semibold"
+                      : isDark
+                        ? "text-gray-300 hover:text-white"
+                        : "text-gray-600 hover:text-gray-900"
+                    }`}
+                >
+                  {section}
+                </button>
+              ))}
             </div>
-            <div className="ml-auto flex items-center gap-8">
-              <div className="hidden md:flex items-center gap-8">
-                {["home", "skills", "experience", "projects", "contact"].map((section) => (
-                  <button
-                    key={section}
-                    onClick={() => scrollToSection(section)}
-                    className={`capitalize transition-colors ${activeSection === section
-                        ? isDark
-                          ? "text-white font-semibold"
-                          : "text-gray-900 font-semibold"
-                        : isDark
-                          ? "text-gray-300 hover:text-white"
-                          : "text-gray-600 hover:text-gray-900"
-                      }`}
-                  >
-                    {section}
-                  </button>
-                ))}
-              </div>
-              <button
-                onClick={() => setIsDark(!isDark)}
-                className={`p-2 rounded-lg transition-colors ${isDark ? "bg-gray-700 text-yellow-400 hover:bg-gray-600" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                  }`}
-              >
-                {isDark ? <Sun size={20} /> : <Moon size={20} />}
-              </button>
-            </div>
-          </div>
-
-          {/* Mobile menu dropdown */}
-          {showMobileMenu && (
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className={`md:hidden border-t ${isDark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-200"}`}
+            <button
+              onClick={() => setIsDark(!isDark)}
+              className={`p-2 rounded-lg transition-colors flex-shrink-0 ${isDark ? "bg-gray-700 text-yellow-400 hover:bg-gray-600" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                }`}
             >
-              <div className="px-6 py-4 space-y-3">
-                {["home", "skills", "experience", "projects", "contact"].map((section) => (
-                  <button
-                    key={section}
-                    onClick={() => {
-                      scrollToSection(section)
-                      setShowMobileMenu(false)
-                    }}
-                    className={`block w-full text-left capitalize py-2 transition-colors ${activeSection === section
-                        ? isDark
-                          ? "text-white font-semibold"
-                          : "text-gray-900 font-semibold"
-                        : isDark
-                          ? "text-gray-300 hover:text-white"
-                          : "text-gray-600 hover:text-gray-900"
-                      }`}
-                  >
-                    {section}
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-          )}
+              {isDark ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          </div>
         </nav>
 
         {/* Hero Section */}
